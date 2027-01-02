@@ -10,6 +10,11 @@ Posts reels to @tinydetails.decoded at **11:00 and 18:00 India time**, and build
 
 The token lasts 60 days. Generate a new one and update the secret before then.
 
+## Reel insights (optional)
+When generating the token, also allow `instagram_business_manage_insights`. Then add a repository **variable** (same Settings page as secrets, Variables tab) named `COLLECT_INSIGHTS` with value `true`.
+Every day at 20:30 India time the numbers are saved to `insights/latest.md` and `insights/history.csv`. Ask Claude in chat to read them.
+Because this repo is public, **anyone can see these numbers**.
+
 ## Queue a reel
 `queue/<name>/reel.mp4` plus `queue/<name>/post.json`:
 
