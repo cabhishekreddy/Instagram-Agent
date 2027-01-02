@@ -1,1 +1,29 @@
 # Instagram-Agent
+
+Posts reels to @tinydetails.decoded at **11:00 and 18:00 India time**, and builds the voice and sound track from a script.
+
+## Set up once (all from a phone browser)
+1. **Instagram:** Settings → Account type and tools → switch to a professional (Creator) account.
+2. **Meta app:** at developers.facebook.com create an app of type Business, add Instagram, open "API setup with Instagram business login", add your account and tap **Generate token**. If it asks for a tester role, add your account under App roles and accept the invite in Instagram. Posting to your own account needs no app review.
+3. **Secret:** this repo → Settings → Secrets and variables → Actions → New repository secret. Name `IG_ACCESS_TOKEN`, value = the token. Never put the token in a file or a chat.
+4. **Video hosting:** Settings → Pages → Deploy from a branch → `main`, folder `/ (root)` → Save.
+
+The token lasts 60 days. Generate a new one and update the secret before then.
+
+## Queue a reel
+`queue/<name>/reel.mp4` plus `queue/<name>/post.json`:
+
+    {"ready": true, "date": "2027-01-03", "slot": "am", "caption": "..."}
+
+Nothing is posted unless `ready` is true and the date is today. `am` = 11:00, `pm` = 18:00.
+GitHub may start a scheduled run some minutes late. It pauses schedules after 60 days without repo activity.
+
+## Write a reel
+`reels/<name>/script.json` (see `reels/blimp`). Every script follows four beats: **stakes, question, head fake, re-hook**.
+Facts only, 45 seconds or longer. Actions tab → **Build audio** → Run workflow; download the `audio` file when it finishes.
+
+- Voice: Supertonic 3, male voice 5 (OpenRAIL-M model licence). Label reels as AI voice.
+- Sounds: [earshot](https://github.com/Leonxlnx/earshot) (MIT), made by code.
+- Video scenes are still made by Claude in chat; this repo does not generate them.
+
+This repo is public: anything in it, including queued videos, can be seen before it is posted.

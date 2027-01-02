@@ -1,0 +1,102 @@
+{
+ "lines": [
+  {
+   "beat": "stakes",
+   "say": "A Navy blimp comes down on a city street.",
+   "pause": 0.45,
+   "sound": "huge boom",
+   "gain": 0.25
+  },
+  {
+   "say": "Nobody is inside.",
+   "pause": 0.9
+  },
+  {
+   "say": "San Francisco, August 1942.",
+   "pause": 0.2
+  },
+  {
+   "say": "Just after six in the morning, two officers, Ernest Cody and Charles Adams, take off to hunt for enemy submarines.",
+   "pause": 0.45
+  },
+  {
+   "beat": "question",
+   "say": "Over the ocean, they radio that they are checking a suspicious oil slick.",
+   "pause": 0.45
+  },
+  {
+   "say": "Then... silence.",
+   "pause": 0.9,
+   "sound": "soft whoosh",
+   "gain": 0.3
+  },
+  {
+   "say": "Hours later, people see the blimp drifting, sagging in the middle.",
+   "pause": 0.15
+  },
+  {
+   "say": "It scrapes over rooftops and settles onto a street in Daly City.",
+   "pause": 0.45,
+   "sound": "huge boom",
+   "gain": 0.35
+  },
+  {
+   "beat": "head fake",
+   "say": "The door is open.",
+   "pause": 0.12
+  },
+  {
+   "say": "The parachutes are still there.",
+   "pause": 0.12
+  },
+  {
+   "say": "Two life jackets are missing.",
+   "pause": 0.45
+  },
+  {
+   "say": "And both men are gone.",
+   "pause": 0.9,
+   "sound": "huge boom",
+   "gain": 0.18
+  },
+  {
+   "beat": "re-hook",
+   "say": "The Navy searched and investigated. No bodies were ever found.",
+   "pause": 0.2
+  },
+  {
+   "say": "A year later, both men were declared dead.",
+   "pause": 0.45
+  },
+  {
+   "say": "So what happened out there? Nobody knows.",
+   "pause": 0.25,
+   "sound": "soft whoosh",
+   "gain": 0.3
+  },
+  {
+   "say": "Follow for more tiny details.",
+   "pause": 0.8
+  }
+ ],
+ "ambience": [
+  {
+   "want": "ocean waves",
+   "from": 5,
+   "to": 5,
+   "gain": 0.25
+  },
+  {
+   "want": "strong wind",
+   "from": 7,
+   "to": 8,
+   "gain": 0.18
+  },
+  {
+   "want": "ocean waves",
+   "from": 13,
+   "to": 16,
+   "gain": 0.15
+  }
+ ]
+}

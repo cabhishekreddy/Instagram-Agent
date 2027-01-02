@@ -1,0 +1,31 @@
+name: Build audio
+on:
+  workflow_dispatch:
+    inputs:
+      reel:
+        description: "Folder name inside reels/"
+        required: true
+        default: blimp
+  pull_request:
+    paths: ["tools/**", "reels/**", "requirements.txt", ".github/workflows/audio.yml"]
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r requirements.txt
+      - env:
+          REEL: reels/${{ inputs.reel || 'blimp' }}
+        run: |
+          python tools/voice.py "$REEL"
+          python tools/sounds.py "$REEL"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: audio
+          path: out/*/mix.wav
