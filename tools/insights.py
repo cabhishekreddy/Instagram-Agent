@@ -1,20 +1,12 @@
 """Save each recent reel's numbers to insights/latest.md and insights/history.csv.
 Needs IG_ACCESS_TOKEN with the instagram_business_manage_insights permission."""
-import csv, datetime, json, os, urllib.error, urllib.parse, urllib.request
+import csv, datetime
 from pathlib import Path
+import post
 
 ROOT = Path(__file__).resolve().parent.parent
-API = "https://graph.instagram.com"
 METRICS = ["views", "reach", "ig_reels_avg_watch_time", "reels_skip_rate", "likes", "comments", "shares", "saved"]
-
-
-def get(path, **params):
-    params["access_token"] = os.environ["IG_ACCESS_TOKEN"]
-    try:
-        with urllib.request.urlopen(f"{API}/{path}?{urllib.parse.urlencode(params)}", timeout=60) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:  # never print the URL: it has the token
-        raise RuntimeError(f"Instagram said {e.code}: {e.read().decode()[:400]}") from None
+get = post.call
 
 
 def values(media_id):
@@ -22,21 +14,22 @@ def values(media_id):
         return {m["name"]: m["values"][0]["value"] for m in get(f"{media_id}/insights", metric=",".join(names))["data"]}
     try:
         return read(METRICS)
-    except RuntimeError:
+    except SystemExit:
         out = {}
         for name in METRICS:  # one unsupported metric fails the whole request, so ask one by one
             try:
                 out.update(read([name]))
-            except RuntimeError as e:
-                print(name, "unavailable:", e)
+            except SystemExit as e:
+                print(name, "unavailable:", e.code)
         return out
 
 
 def main():
-    if not os.environ.get("IG_ACCESS_TOKEN"):
+    if not post.token():
         raise SystemExit("The IG_ACCESS_TOKEN secret is not set.")
-    me = get("me", fields="user_id,username,followers_count")
-    media = get(f"{me['user_id']}/media", fields="id,caption,timestamp,permalink,media_product_type", limit=30)["data"]
+    ig = post.account()
+    me = get(ig, fields="username,followers_count")
+    media = get(f"{ig}/media", fields="id,caption,timestamp,permalink,media_product_type", limit=30)["data"]
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     rows = []
     for m in media:

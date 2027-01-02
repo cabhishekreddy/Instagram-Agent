@@ -10,7 +10,16 @@ import datetime, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-API = "https://graph.instagram.com"
+
+
+def token():
+    return os.environ.get("IG_ACCESS_TOKEN", "").strip()
+
+
+def api():
+    # "IG..." tokens come from Instagram Login; others ("EAA...") from Meta's Unified or Facebook login.
+    return "https://graph.instagram.com" if token().startswith("IG") else "https://graph.facebook.com"
+
 ACCOUNT = "tinydetails.decoded"
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
@@ -24,14 +33,40 @@ def due(slot, today):
 
 
 def call(path, method="GET", **params):
-    params["access_token"] = os.environ["IG_ACCESS_TOKEN"]
+    params["access_token"] = token()
     data = urllib.parse.urlencode(params)
-    url = f"{API}/{path}" if method == "POST" else f"{API}/{path}?{data}"
+    url = f"{api()}/{path}" if method == "POST" else f"{api()}/{path}?{data}"
     try:
         with urllib.request.urlopen(url, data.encode() if method == "POST" else None, timeout=60) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
         sys.exit(f"Instagram said {e.code}: {e.read().decode()[:600]}")  # never print the URL: it has the token
+
+
+def account():
+    """The Instagram account ID for @ACCOUNT, or stop if the token is for something else."""
+    if token().startswith("IG"):
+        me = call("me", fields="user_id,username")
+        found = [{"id": me["user_id"], "username": me.get("username")}]
+    else:
+        found, errors = [], []
+        for path, fields in (("me/assigned_instagram_accounts", "id,username"),
+                             ("me/accounts", "instagram_business_account{id,username}")):
+            try:
+                data = call(path, fields=fields).get("data", [])
+            except SystemExit as e:
+                errors.append(str(e.code))
+                continue
+            found += [x.get("instagram_business_account", x) for x in data]
+            if any(x.get("username") == ACCOUNT for x in found):
+                break
+        if not found and errors:
+            sys.exit(errors[0])
+    for a in found:
+        if a.get("username") == ACCOUNT:
+            return a["id"]
+    names = ", ".join("@" + a["username"] for a in found if a.get("username")) or "no Instagram account"
+    sys.exit(f"Token can see {names}, not @{ACCOUNT}. Nothing posted.")
 
 
 def video_url(name):
@@ -49,7 +84,7 @@ def main(slot, dry):
     print("Due:", folder.name, url)
     if dry:
         return
-    if not os.environ.get("IG_ACCESS_TOKEN"):
+    if not token():
         sys.exit("A reel is due but the IG_ACCESS_TOKEN secret is not set.")
     try:
         with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=60) as r:
@@ -58,10 +93,7 @@ def main(slot, dry):
         sys.exit(f"Video not online ({e.code}). Turn on GitHub Pages for this repo: {url}")
     if kind != "video/mp4":
         sys.exit(f"Video link is {kind}, not video/mp4")
-    me = call("me", fields="user_id,username")
-    if me.get("username") != ACCOUNT:
-        sys.exit(f"Token is for @{me.get('username')}, not @{ACCOUNT}. Nothing posted.")
-    ig = me["user_id"]
+    ig = account()
     # Never post the same reel twice, even if the run is repeated.
     recent = call(f"{ig}/media", fields="caption", limit=25).get("data", [])
     if any(m.get("caption", "").strip() == post["caption"].strip() for m in recent):
