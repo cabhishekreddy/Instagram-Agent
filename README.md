@@ -5,6 +5,7 @@ Posts reels to @tinydetails.decoded at **11:00 and 18:00 India time**, and build
 ## Set up once (all from a phone browser)
 1. **Instagram:** Settings → Account type and tools → switch to a professional (Creator) account.
 2. **Meta app:** at developers.facebook.com create an app with the use case "Manage messaging and content on Instagram". Customize it: add the permissions `instagram_business_content_publish` and (for insights) `instagram_business_manage_insights`. Add @tinydetails.decoded as an Instagram Tester under App roles, accept the invite in Instagram, then under "API setup with Instagram login" add the account and generate the token. Posting to your own account needs no app review.
+   Newer apps show "API setup with Unified login" instead. Then add `instagram_basic`, `instagram_content_publish` and `instagram_manage_insights`; the token starts with `EAA`, which also works.
 3. **Secret:** this repo → Settings → Secrets and variables → Actions → New repository secret. Name `IG_ACCESS_TOKEN`, value = the token. Never put the token in a file or a chat.
 4. **Video hosting:** Settings → Pages → Deploy from a branch → `main`, folder `/ (root)` → Save.
 

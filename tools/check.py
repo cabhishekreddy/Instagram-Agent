@@ -1,16 +1,14 @@
 """Check the Instagram token and the video links without posting anything."""
-import os, urllib.request
+import urllib.request
 import json
 import post
 
 
 def main():
-    if not os.environ.get("IG_ACCESS_TOKEN"):
+    if not post.token():
         raise SystemExit("The IG_ACCESS_TOKEN secret is not set.")
-    me = post.call("me", fields="user_id,username")
-    if me.get("username") != post.ACCOUNT:
-        raise SystemExit(f"Token is for @{me.get('username')}, not @{post.ACCOUNT}.")
-    post.call(f"{me['user_id']}/content_publishing_limit")  # fails without the publishing permission
+    ig = post.account()
+    post.call(f"{ig}/content_publishing_limit")  # fails without the publishing permission
     for f in sorted((post.ROOT / "queue").glob("*/post.json")):
         if json.loads(f.read_text()).get("ready") is True:
             url = post.video_url(f.parent.name)
