@@ -67,7 +67,8 @@ def main(slot, dry):
     if any(m.get("caption", "").strip() == post["caption"].strip() for m in recent):
         print("Already posted. Nothing to do.")
         return
-    box = call(f"{ig}/media", "POST", media_type="REELS", video_url=url, caption=post["caption"])["id"]
+    box = call(f"{ig}/media", "POST", media_type="REELS", video_url=url, caption=post["caption"],
+               is_ai_generated="true")["id"]
     for _ in range(30):
         status = call(box, fields="status_code").get("status_code")
         print("Instagram is processing:", status)
