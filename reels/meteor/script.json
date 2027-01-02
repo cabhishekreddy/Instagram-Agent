@@ -1,0 +1,98 @@
+{
+ "lines": [
+  {
+   "beat": "stakes",
+   "say": "One winter night in 1913, a line of fire crossed the sky over Canada.",
+   "pause": 0.45,
+   "sound": "soft whoosh",
+   "gain": 0.35
+  },
+  {
+   "say": "It did not drop like a falling star. It moved sideways. Slowly.",
+   "pause": 0.6
+  },
+  {
+   "say": "Toronto, February ninth, around nine in the evening.",
+   "pause": 0.3
+  },
+  {
+   "say": "People look up and see a glowing fireball.",
+   "pause": 0.2
+  },
+  {
+   "beat": "question",
+   "say": "Then another. And another. All on the same path.",
+   "pause": 0.5,
+   "sound": "soft whoosh",
+   "gain": 0.3
+  },
+  {
+   "say": "Most shooting stars vanish in seconds. These stayed in view for half a minute or more.",
+   "pause": 0.35
+  },
+  {
+   "say": "Some watchers compared them to a fleet of airships.",
+   "pause": 0.2
+  },
+  {
+   "say": "In some places, people heard a loud rumbling.",
+   "pause": 0.55,
+   "sound": "huge boom",
+   "gain": 0.3
+  },
+  {
+   "beat": "head fake",
+   "say": "So, just a strange night over one city? No.",
+   "pause": 0.5
+  },
+  {
+   "say": "The same procession was seen from Saskatchewan to Bermuda, and even by ships off Brazil.",
+   "pause": 0.35,
+   "sound": "ship horn",
+   "gain": 0.14
+  },
+  {
+   "say": "Much of the northeastern United States was under cloud, and missed it.",
+   "pause": 0.5
+  },
+  {
+   "beat": "re-hook",
+   "say": "A Toronto astronomer, Clarence Chant, collected the witness reports.",
+   "pause": 0.25
+  },
+  {
+   "say": "His explanation: Earth had caught a tiny, temporary moon, and it was breaking apart.",
+   "pause": 0.5,
+   "sound": "soft whoosh",
+   "gain": 0.3
+  },
+  {
+   "say": "More than a century later, its origin is still debated.",
+   "pause": 0.5
+  },
+  {
+   "say": "Follow for more tiny details.",
+   "pause": 0.8
+  }
+ ],
+ "ambience": [
+  {
+   "want": "strong wind",
+   "from": 1,
+   "to": 9,
+   "gain": 0.07
+  },
+  {
+   "want": "ocean waves",
+   "from": 10,
+   "to": 10,
+   "gain": 0.2
+  },
+  {
+   "want": "deep drone",
+   "from": 12,
+   "to": 15,
+   "gain": 0.16
+  }
+ ]
+}
