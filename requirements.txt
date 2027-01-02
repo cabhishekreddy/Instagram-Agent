@@ -1,0 +1,4 @@
+numpy
+soundfile
+sherpa-onnx==2.0.4
+earshot @ git+https://github.com/Leonxlnx/earshot@613c86743cc912c1dbbbf7a8c54ac472184b5b05
